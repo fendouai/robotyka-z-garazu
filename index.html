@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Robotyka z garażu</title>
+  <meta name="description" content="Tani, dobry sprzęt robotyczny dostępny w Polsce, dopasowany do celu badawczego, plus projekty i zasoby do zdalnej robotyki.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">
+      <span class="brand-mark" aria-hidden="true">⌁</span>
+      <span>robotyka<b>z garażu</b></span>
+    </a>
+    <nav class="nav">
+      <a href="#cel">Cel</a>
+      <a href="#katalog">Katalog</a>
+      <a href="#projekty">Projekty</a>
+      <a href="#zasoby">Zasoby</a>
+      <a href="#zakupy">Zakupy w PL</a>
+    </nav>
+    <button class="kit-btn" id="kitOpen" aria-label="Otwórz mój zestaw">
+      <span>Mój zestaw</span>
+      <span class="kit-count" id="kitCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Dom dla zdalnej robotyki w Polsce</p>
+        <h1>Nie masz laboratorium za rogiem? <span>Zbuduj je na biurku.</span></h1>
+        <p class="lead">Wybrane, tanie i sprawdzone w społeczności roboty, komputery i sensory — z linkami do polskich sklepów, dopasowane do tego, co chcesz zbadać. Do tego otwarte projekty, symulatory i darmowe GPU.</p>
+        <div class="hero-cta">
+          <a class="btn primary" href="#cel">Dobierz sprzęt do celu</a>
+          <a class="btn ghost" href="#katalog">Przeglądaj katalog</a>
+        </div>
+      </div>
+      <div class="hero-stats" id="heroStats"></div>
+    </section>
+
+    <section id="cel" class="section">
+      <div class="section-head">
+        <h2>Co chcesz osiągnąć?</h2>
+        <p>Wybierz kierunek i budżet — pokażemy najlepszy zestaw, plan pierwszych kroków i projekty do podpatrzenia.</p>
+      </div>
+      <div class="goals" id="goals" role="tablist"></div>
+      <div class="budget">
+        <label for="budget">Budżet</label>
+        <input type="range" id="budget" min="0" max="12" step="1" value="5">
+        <output id="budgetOut"></output>
+      </div>
+      <div class="plan" id="plan"></div>
+    </section>
+
+    <section id="katalog" class="section">
+      <div class="section-head">
+        <h2>Katalog</h2>
+        <p>Ceny orientacyjne brutto w PLN (połowa 2026). Linki prowadzą do producenta i do wyszukiwarek polskich sklepów.</p>
+      </div>
+      <div class="filters">
+        <div class="chips" id="catChips"></div>
+        <div class="filter-row">
+          <input type="search" id="search" placeholder="Szukaj: jetson, ROS 2, LeRobot…" aria-label="Szukaj w katalogu">
+          <label class="field">do
+            <select id="maxPrice">
+              <option value="Infinity">dowolnej ceny</option>
+              <option value="200">200 zł</option>
+              <option value="500">500 zł</option>
+              <option value="1500">1 500 zł</option>
+              <option value="3000">3 000 zł</option>
+              <option value="10000">10 000 zł</option>
+            </select>
+          </label>
+          <label class="field">
+            <select id="level">
+              <option value="0">każdy poziom</option>
+              <option value="1">start</option>
+              <option value="2">średni</option>
+              <option value="3">zaawansowany</option>
+            </select>
+          </label>
+          <label class="check"><input type="checkbox" id="openOnly"> tylko open-source</label>
+          <label class="field">
+            <select id="sort">
+              <option value="cat">kategoria</option>
+              <option value="asc">cena rosnąco</option>
+              <option value="desc">cena malejąco</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="result-count" id="resultCount"></p>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="projekty" class="section">
+      <div class="section-head">
+        <h2>Projekty na inspirację</h2>
+        <p>Otwarte projekty z kodem, plikami CAD i datasetami. Wszystkie da się powtórzyć w domu.</p>
+      </div>
+      <div class="projects" id="projects"></div>
+    </section>
+
+    <section id="zasoby" class="section">
+      <div class="section-head">
+        <h2>Badania bez laboratorium</h2>
+        <p>Symulatory, dane, moc obliczeniowa i ludzie. Większość z tego jest za darmo.</p>
+      </div>
+      <div class="resources" id="resources"></div>
+    </section>
+
+    <section id="zakupy" class="section">
+      <div class="section-head">
+        <h2>Zakupy w Polsce — co warto wiedzieć</h2>
+      </div>
+      <div class="tips" id="tips"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Ceny i dostępność się zmieniają — traktuj je jako punkt odniesienia. Brak linków afiliacyjnych.</p>
+    <p>Dane katalogu są w <code>data.js</code> — dopisz swój sprzęt lub projekt.</p>
+  </footer>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Mój zestaw</h3>
+      <button class="icon-btn" id="kitClose" aria-label="Zamknij">✕</button>
+    </div>
+    <ul class="kit-list" id="kitList"></ul>
+    <div class="drawer-foot">
+      <div class="kit-total"><span>Razem</span><b id="kitTotal">0 zł</b></div>
+      <div class="drawer-actions">
+        <button class="btn ghost" id="kitClear">Wyczyść</button>
+        <button class="btn primary" id="kitCopy">Kopiuj listę</button>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
