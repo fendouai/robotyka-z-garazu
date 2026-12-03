@@ -508,6 +508,7 @@ HUB.resources = [
     { name: "Modern Robotics", url: "https://modernrobotics.northwestern.edu/", note: "Kinematyka i dynamika, darmowa książka + wideo." },
     { name: "Hugging Face Robotics Course", url: "https://huggingface.co/learn", note: "Praktyczne wprowadzenie do LeRobot." },
     { name: "ROS 2 docs", url: "https://docs.ros.org/en/jazzy/", note: "Oficjalne tutoriale Jazzy." },
+    { name: "Pierwszy projekt ramienia robota", url: "https://botstest.com/pl/roadmaps/learn/first-tabletop-arm/", note: "Polski przewodnik po wyznaczeniu obszaru roboczego, kalibracji i sprawdzeniu powtarzalności ruchu." },
   ]},
   { group: "Społeczność w Polsce", items: [
     { name: "Forbot.pl", url: "https://forbot.pl/", note: "Największe polskie forum i kursy elektroniki i robotyki." },
